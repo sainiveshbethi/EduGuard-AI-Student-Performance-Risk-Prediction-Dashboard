@@ -1,0 +1,2068 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EduGuard AI</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;1,9..40,300&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #0d0f14;
+  --bg2: #13161d;
+  --bg3: #181c25;
+  --bg4: #1e2330;
+  --border: rgba(255,255,255,0.07);
+  --border2: rgba(255,255,255,0.12);
+  --text: #e8eaf0;
+  --text2: #8b91a8;
+  --text3: #555d75;
+  --accent: #6366f1;
+  --accent2: #818cf8;
+  --accent-bg: rgba(99,102,241,0.12);
+  --accent-border: rgba(99,102,241,0.3);
+  --green: #10b981;
+  --green-bg: rgba(16,185,129,0.1);
+  --amber: #f59e0b;
+  --amber-bg: rgba(245,158,11,0.1);
+  --red: #ef4444;
+  --red-bg: rgba(239,68,68,0.1);
+  --radius: 14px;
+  --radius-sm: 8px;
+  --radius-lg: 20px;
+  --sidebar: 240px;
+  --transition: 0.2s cubic-bezier(0.4,0,0.2,1);
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  display: flex;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+/* ── Scrollbar ── */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--border2); border-radius: 4px; }
+
+/* ── Sidebar ── */
+.sidebar {
+  width: var(--sidebar);
+  min-height: 100vh;
+  background: var(--bg2);
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  padding: 20px 12px;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  overflow-y: auto;
+  flex-shrink: 0;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 10px 20px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 16px;
+}
+
+.logo-mark {
+  width: 32px;
+  height: 32px;
+  background: var(--accent);
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.logo-mark::before {
+  content: '';
+  position: absolute;
+  width: 40px;
+  height: 40px;
+  background: rgba(255,255,255,0.15);
+  border-radius: 50%;
+  top: -10px;
+  right: -10px;
+}
+
+.logo-mark svg { width: 16px; height: 16px; stroke: #fff; fill: none; stroke-width: 2; position: relative; z-index: 1; }
+.logo-name { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 15px; letter-spacing: -0.3px; }
+.logo-name span { color: var(--accent2); }
+
+.nav-section-label {
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--text3);
+  text-transform: uppercase;
+  padding: 8px 12px 6px;
+  margin-top: 8px;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 12px;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  color: var(--text2);
+  font-size: 13.5px;
+  font-weight: 400;
+  transition: all var(--transition);
+  position: relative;
+  margin-bottom: 2px;
+}
+
+.nav-item:hover {
+  background: rgba(255,255,255,0.05);
+  color: var(--text);
+}
+
+.nav-item.active {
+  background: var(--accent-bg);
+  color: var(--accent2);
+  font-weight: 500;
+}
+
+.nav-item.active::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 3px;
+  height: 60%;
+  background: var(--accent);
+  border-radius: 0 3px 3px 0;
+}
+
+.nav-item svg { width: 15px; height: 15px; stroke: currentColor; fill: none; stroke-width: 1.8; flex-shrink: 0; }
+
+.nav-badge {
+  margin-left: auto;
+  background: var(--red-bg);
+  color: var(--red);
+  font-size: 10px;
+  font-weight: 600;
+  padding: 2px 6px;
+  border-radius: 20px;
+}
+
+.sidebar-footer {
+  margin-top: auto;
+  padding-top: 16px;
+  border-top: 1px solid var(--border);
+}
+
+.student-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px;
+  border-radius: var(--radius-sm);
+  background: var(--bg3);
+  border: 1px solid var(--border);
+}
+
+.avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--accent), #a78bfa);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 600;
+  color: #fff;
+  flex-shrink: 0;
+}
+
+.student-name { font-size: 13px; font-weight: 500; }
+.student-id { font-size: 11px; color: var(--text3); }
+
+/* ── Main ── */
+.main {
+  flex: 1;
+  padding: 28px 28px 40px;
+  overflow-y: auto;
+  min-width: 0;
+}
+
+/* ── Page header ── */
+.page-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-bottom: 24px;
+}
+
+.page-title { font-family: 'Syne', sans-serif; font-size: 22px; font-weight: 700; letter-spacing: -0.5px; }
+.page-sub { font-size: 13px; color: var(--text2); margin-top: 3px; }
+
+.header-actions { display: flex; gap: 8px; align-items: center; }
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 12px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 500;
+  border: 1px solid var(--border2);
+  background: var(--bg3);
+  color: var(--text2);
+  cursor: pointer;
+  transition: all var(--transition);
+}
+
+.chip:hover { border-color: var(--accent-border); color: var(--accent2); }
+.chip svg { width: 12px; height: 12px; stroke: currentColor; fill: none; stroke-width: 2; }
+
+/* ── Section visibility ── */
+.section { display: none; }
+.section.active { display: block; animation: fadeIn 0.25s ease; }
+@keyframes fadeIn { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+/* ── Grid layouts ── */
+.grid2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-bottom: 16px; }
+.grid3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-bottom: 16px; }
+.grid4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-bottom: 16px; }
+
+/* ── Cards ── */
+.card {
+  background: var(--bg2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 20px;
+  transition: border-color var(--transition);
+}
+
+.card:hover { border-color: var(--border2); }
+
+.card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.card-title {
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  color: var(--text3);
+}
+
+.card-action {
+  font-size: 11px;
+  color: var(--accent2);
+  cursor: pointer;
+  opacity: 0.7;
+  transition: opacity var(--transition);
+}
+.card-action:hover { opacity: 1; }
+
+/* ── Metric cards ── */
+.metric {
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 18px 20px;
+  transition: all var(--transition);
+  position: relative;
+  overflow: hidden;
+}
+
+.metric::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 2px;
+  border-radius: 0 0 var(--radius) var(--radius);
+  opacity: 0;
+  transition: opacity var(--transition);
+}
+
+.metric:hover::after { opacity: 1; }
+.metric.m-green::after { background: var(--green); }
+.metric.m-accent::after { background: var(--accent); }
+.metric.m-red::after { background: var(--red); }
+.metric.m-amber::after { background: var(--amber); }
+
+.metric-label {
+  font-size: 11px;
+  color: var(--text3);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  font-weight: 600;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.metric-label svg { width: 12px; height: 12px; stroke: currentColor; fill: none; stroke-width: 2; }
+
+.metric-value {
+  font-family: 'Syne', sans-serif;
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: -1px;
+  line-height: 1;
+  margin-bottom: 8px;
+}
+
+.metric-change {
+  font-size: 11px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  color: var(--text3);
+}
+
+.metric-change.up { color: var(--green); }
+.metric-change.down { color: var(--red); }
+
+/* ── Badges ── */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  border-radius: 20px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+
+.badge-low { background: var(--green-bg); color: var(--green); border: 1px solid rgba(16,185,129,0.2); }
+.badge-med { background: var(--amber-bg); color: var(--amber); border: 1px solid rgba(245,158,11,0.2); }
+.badge-high { background: var(--red-bg); color: var(--red); border: 1px solid rgba(239,68,68,0.2); }
+.badge-info { background: var(--accent-bg); color: var(--accent2); border: 1px solid var(--accent-border); }
+
+.badge::before {
+  content: '';
+  width: 5px; height: 5px;
+  border-radius: 50%;
+  background: currentColor;
+  flex-shrink: 0;
+}
+
+/* ── Risk bar ── */
+.risk-bar-track {
+  height: 6px;
+  background: var(--bg4);
+  border-radius: 6px;
+  overflow: hidden;
+  margin: 10px 0;
+}
+
+.risk-bar-fill {
+  height: 100%;
+  border-radius: 6px;
+  transition: width 0.7s cubic-bezier(0.4,0,0.2,1);
+}
+
+/* ── Form elements ── */
+.form-row { margin-bottom: 16px; }
+
+.form-label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--text2);
+  margin-bottom: 8px;
+  font-weight: 500;
+}
+
+.form-label span { color: var(--accent2); font-weight: 600; }
+
+input[type=range] {
+  -webkit-appearance: none;
+  width: 100%;
+  height: 4px;
+  background: var(--bg4);
+  border-radius: 4px;
+  outline: none;
+  cursor: pointer;
+}
+
+input[type=range]::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 2px solid var(--bg);
+  cursor: pointer;
+  transition: transform var(--transition);
+  box-shadow: 0 0 0 3px var(--accent-bg);
+}
+
+input[type=range]::-webkit-slider-thumb:hover { transform: scale(1.2); }
+
+input[type=range]::-moz-range-thumb {
+  width: 16px; height: 16px;
+  border-radius: 50%;
+  background: var(--accent);
+  border: 2px solid var(--bg);
+  cursor: pointer;
+}
+
+/* ── Buttons ── */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 18px;
+  border-radius: var(--radius-sm);
+  font-size: 13px;
+  font-weight: 500;
+  font-family: 'DM Sans', sans-serif;
+  cursor: pointer;
+  transition: all var(--transition);
+  border: none;
+  outline: none;
+}
+
+.btn-primary {
+  background: var(--accent);
+  color: #fff;
+}
+.btn-primary:hover { background: #4f46e5; transform: translateY(-1px); }
+.btn-primary:active { transform: translateY(0); }
+
+.btn-ghost {
+  background: transparent;
+  border: 1px solid var(--border2);
+  color: var(--text2);
+}
+.btn-ghost:hover { background: var(--bg3); border-color: var(--border2); color: var(--text); }
+
+.btn svg { width: 14px; height: 14px; stroke: currentColor; fill: none; stroke-width: 2; }
+
+/* ── Rec items ── */
+.rec-list { display: flex; flex-direction: column; gap: 0; }
+
+.rec-item {
+  display: flex;
+  gap: 12px;
+  padding: 13px 0;
+  border-bottom: 1px solid var(--border);
+  font-size: 13px;
+  line-height: 1.5;
+  transition: background var(--transition);
+}
+
+.rec-item:last-child { border-bottom: none; padding-bottom: 0; }
+.rec-item:first-child { padding-top: 0; }
+
+.rec-icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  margin-top: 1px;
+}
+
+.rec-icon svg { width: 13px; height: 13px; stroke: currentColor; fill: none; stroke-width: 2; }
+
+.rec-title { font-weight: 500; margin-bottom: 2px; font-size: 13px; }
+.rec-body { color: var(--text2); font-size: 12.5px; }
+
+/* ── Chart wrapper ── */
+.chart-wrap { position: relative; width: 100%; height: 200px; }
+
+/* ── Focus ring ── */
+.focus-ring {
+  width: 130px;
+  height: 130px;
+  margin: 0 auto 16px;
+}
+
+/* ── Focus status box ── */
+.focus-status-box {
+  text-align: center;
+  padding: 14px 20px;
+  border-radius: var(--radius-sm);
+  font-weight: 500;
+  font-size: 14px;
+  transition: all 0.4s;
+  margin-bottom: 16px;
+}
+
+.fs-waiting { background: var(--bg4); color: var(--text2); border: 1px solid var(--border); }
+.fs-focused { background: rgba(16,185,129,0.1); color: var(--green); border: 1px solid rgba(16,185,129,0.25); }
+.fs-distracted { background: var(--amber-bg); color: var(--amber); border: 1px solid rgba(245,158,11,0.25); }
+.fs-high { background: var(--red-bg); color: var(--red); border: 1px solid rgba(239,68,68,0.25); }
+
+/* ── Camera feed ── */
+#cam-video {
+  width: 100%;
+  border-radius: var(--radius-sm);
+  background: #000;
+  aspect-ratio: 4/3;
+  object-fit: cover;
+  display: block;
+  border: 1px solid var(--border);
+}
+
+.cam-placeholder {
+  width: 100%;
+  aspect-ratio: 4/3;
+  background: var(--bg4);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  color: var(--text3);
+  font-size: 13px;
+}
+
+.cam-placeholder svg { width: 32px; height: 32px; stroke: currentColor; fill: none; stroke-width: 1.5; }
+
+/* ── Distraction warning ── */
+.distraction-warn {
+  background: var(--red-bg);
+  color: var(--red);
+  border: 1px solid rgba(239,68,68,0.2);
+  border-radius: var(--radius-sm);
+  padding: 10px 14px;
+  font-size: 12.5px;
+  font-weight: 500;
+  text-align: center;
+  display: none;
+  margin-top: 12px;
+  animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.6; }
+}
+
+/* ── Stat row ── */
+.stat-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+  margin: 14px 0;
+}
+
+.stat-cell {
+  background: var(--bg3);
+  border-radius: var(--radius-sm);
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+}
+
+.stat-cell-label { font-size: 11px; color: var(--text3); text-transform: uppercase; letter-spacing: 0.05em; font-weight: 600; margin-bottom: 4px; }
+.stat-cell-val { font-family: 'Syne', sans-serif; font-size: 20px; font-weight: 700; }
+
+/* ── Divider ── */
+.sep { height: 1px; background: var(--border); margin: 16px 0; }
+
+/* ── Behavior flag ── */
+.flag-box {
+  background: var(--bg3);
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  padding: 14px 16px;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  font-size: 13px;
+}
+
+.flag-indicator {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  flex-shrink: 0;
+  margin-top: 4px;
+}
+
+.flag-indicator.animated {
+  animation: pulse 1.5s infinite;
+}
+
+/* ── Risk factors list ── */
+.factor-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12.5px;
+  color: var(--text2);
+  padding: 5px 0;
+}
+
+.factor-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+/* ── Live indicator ── */
+.live-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--green);
+  animation: livePulse 1.2s infinite;
+}
+
+@keyframes livePulse {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.4); opacity: 0.6; }
+}
+
+/* ── Legend row ── */
+.legend-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-bottom: 10px;
+  font-size: 11.5px;
+  color: var(--text2);
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.legend-swatch {
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
+/* ── Risk score circle ── */
+.risk-circle-wrap {
+  text-align: center;
+  padding: 24px 0 16px;
+}
+
+.risk-score-num {
+  font-family: 'Syne', sans-serif;
+  font-size: 56px;
+  font-weight: 700;
+  letter-spacing: -2px;
+  line-height: 1;
+}
+
+.risk-score-label {
+  font-size: 12px;
+  color: var(--text3);
+  margin-top: 4px;
+  margin-bottom: 14px;
+}
+
+/* ── Productivity ring label ── */
+.prod-ring-label {
+  font-family: 'Syne', sans-serif;
+  font-size: 10px;
+  fill: var(--text3);
+}
+
+/* ── Trend sparkline numbers ── */
+.sparkline-nums {
+  display: flex;
+  justify-content: space-between;
+  font-size: 10px;
+  color: var(--text3);
+  margin-top: 4px;
+}
+
+/* ── Horizontal score bars for behavior section ── */
+.h-bar-row {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 4px;
+}
+
+.h-bar-item { }
+.h-bar-top { display: flex; justify-content: space-between; font-size: 12px; margin-bottom: 5px; color: var(--text2); }
+.h-bar-track { height: 5px; background: var(--bg4); border-radius: 5px; overflow: hidden; }
+.h-bar-fill { height: 100%; border-radius: 5px; transition: width 0.8s cubic-bezier(0.4,0,0.2,1); }
+
+/* ── Risk gauge SVG ── */
+.risk-gauge-wrap { display: flex; flex-direction: column; align-items: center; padding: 8px 0 4px; }
+.risk-gauge-wrap svg { overflow: visible; }
+
+/* ── Risk factor chips (new) ── */
+.factor-chips { display: flex; flex-direction: column; gap: 8px; }
+.factor-chip {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--bg3);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  transition: border-color var(--transition);
+}
+.factor-chip:hover { border-color: var(--border2); }
+.factor-chip-icon {
+  width: 30px; height: 30px;
+  border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.factor-chip-icon svg { width: 13px; height: 13px; stroke: currentColor; fill: none; stroke-width: 2; }
+.factor-chip-body { flex: 1; min-width: 0; }
+.factor-chip-title { font-size: 12.5px; font-weight: 500; margin-bottom: 2px; }
+.factor-chip-sub { font-size: 11px; color: var(--text3); }
+.factor-chip-weight {
+  font-size: 11px; font-weight: 700;
+  font-family: 'Syne', sans-serif;
+  flex-shrink: 0;
+}
+
+/* ── Study hours prediction box ── */
+.study-pred-box {
+  background: var(--accent-bg);
+  border: 1px solid var(--accent-border);
+  border-radius: var(--radius-sm);
+  padding: 14px 16px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 16px;
+}
+.study-pred-icon {
+  width: 36px; height: 36px;
+  background: rgba(99,102,241,0.2);
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.study-pred-icon svg { width: 16px; height: 16px; stroke: var(--accent2); fill: none; stroke-width: 2; }
+.study-pred-label { font-size: 11px; color: var(--accent2); font-weight: 600; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 2px; }
+.study-pred-val { font-family: 'Syne', sans-serif; font-size: 22px; font-weight: 700; color: var(--accent2); letter-spacing: -0.5px; }
+.study-pred-sub { font-size: 11px; color: var(--text3); margin-top: 1px; }
+
+/* ── Risk action panel ── */
+.risk-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 14px; }
+.risk-action-btn {
+  display: flex; align-items: center; gap: 7px;
+  padding: 9px 12px;
+  border-radius: var(--radius-sm);
+  font-size: 12px; font-weight: 500;
+  font-family: 'DM Sans', sans-serif;
+  cursor: pointer;
+  transition: all var(--transition);
+  border: 1px solid var(--border2);
+  background: var(--bg3);
+  color: var(--text2);
+}
+.risk-action-btn:hover { background: var(--bg4); color: var(--text); border-color: var(--border2); }
+.risk-action-btn svg { width: 13px; height: 13px; stroke: currentColor; fill: none; stroke-width: 2; flex-shrink: 0; }
+.risk-action-btn.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+.risk-action-btn.primary:hover { background: #4f46e5; }
+
+/* ── Risk history mini-chart ── */
+.risk-history-row {
+  display: flex; align-items: flex-end; gap: 5px;
+  height: 44px; margin-top: 4px;
+}
+.risk-history-bar {
+  flex: 1; border-radius: 3px 3px 0 0;
+  transition: all 0.5s;
+  position: relative;
+  cursor: pointer;
+}
+.risk-history-bar:hover { opacity: 0.75; }
+
+/* ── Score comparison row ── */
+.score-compare { display: grid; grid-template-columns: repeat(3,1fr); gap: 8px; margin: 14px 0; }
+.score-cmp-cell { background: var(--bg3); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 10px 12px; text-align: center; }
+.score-cmp-label { font-size: 10px; color: var(--text3); text-transform: uppercase; letter-spacing: 0.05em; font-weight: 600; margin-bottom: 4px; }
+.score-cmp-val { font-family: 'Syne', sans-serif; font-size: 18px; font-weight: 700; }
+
+/* ── WEEKLY REPORT MODAL ── */
+.modal-overlay {
+  position: fixed; inset: 0;
+  background: rgba(0,0,0,0.6);
+  backdrop-filter: blur(6px);
+  display: none; align-items: center; justify-content: center;
+  z-index: 1000; padding: 20px;
+}
+.modal-overlay.open { display: flex; animation: fadeIn 0.2s ease; }
+.modal {
+  background: var(--bg2);
+  border: 1px solid var(--border2);
+  border-radius: var(--radius-lg);
+  width: 100%; max-width: 600px;
+  max-height: 88vh; overflow-y: auto;
+  padding: 28px;
+}
+.modal-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 20px; }
+.modal-title { font-family: 'Syne', sans-serif; font-size: 18px; font-weight: 700; }
+.modal-close { width: 30px; height: 30px; border-radius: 50%; background: var(--bg4); border: 1px solid var(--border); cursor: pointer; display: flex; align-items: center; justify-content: center; color: var(--text2); transition: all var(--transition); }
+.modal-close:hover { color: var(--text); background: var(--bg3); }
+.modal-close svg { width: 14px; height: 14px; stroke: currentColor; fill: none; stroke-width: 2; }
+
+.report-week-selector { display: flex; gap: 8px; margin-bottom: 20px; flex-wrap: wrap; }
+.week-btn { padding: 6px 14px; border-radius: 20px; font-size: 12px; font-weight: 500; border: 1px solid var(--border2); background: var(--bg3); color: var(--text2); cursor: pointer; transition: all var(--transition); }
+.week-btn:hover { border-color: var(--accent-border); color: var(--accent2); }
+.week-btn.active { background: var(--accent-bg); border-color: var(--accent-border); color: var(--accent2); }
+
+.report-section-title { font-size: 10px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text3); margin: 18px 0 10px; }
+
+.report-stat-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 10px; margin-bottom: 14px; }
+.report-stat { background: var(--bg3); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 12px; text-align: center; }
+.report-stat-val { font-family: 'Syne', sans-serif; font-size: 22px; font-weight: 700; margin-bottom: 2px; }
+.report-stat-lbl { font-size: 10px; color: var(--text3); text-transform: uppercase; letter-spacing: 0.05em; }
+
+.report-insight { background: var(--bg3); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 12px 14px; margin-bottom: 8px; display: flex; gap: 10px; align-items: flex-start; font-size: 13px; }
+.report-insight svg { width: 14px; height: 14px; stroke: currentColor; fill: none; stroke-width: 2; flex-shrink: 0; margin-top: 2px; }
+
+.time-input { background: var(--bg4); border: 1px solid var(--border2); border-radius: var(--radius-sm); color: var(--text); font-family: 'DM Sans', sans-serif; font-size: 13px; padding: 6px 10px; outline: none; cursor: pointer; transition: all var(--transition); }
+.time-input:focus { border-color: var(--accent-border); box-shadow: 0 0 0 3px var(--accent-bg); }
+.time-input::-webkit-calendar-picker-indicator { filter: invert(1) opacity(0.4); cursor: pointer; }
+
+.toggle-row { display: flex; align-items: center; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid var(--border); }
+.toggle-row:last-child { border-bottom: none; }
+.toggle-label { font-size: 13px; color: var(--text2); }
+.toggle-sub { font-size: 11px; color: var(--text3); margin-top: 1px; }
+
+.toggle { width: 36px; height: 20px; border-radius: 20px; background: var(--bg4); border: 1px solid var(--border2); cursor: pointer; position: relative; transition: all var(--transition); flex-shrink: 0; }
+.toggle.on { background: var(--accent); border-color: var(--accent); }
+.toggle::after { content: ''; position: absolute; width: 14px; height: 14px; border-radius: 50%; background: var(--text3); top: 2px; left: 2px; transition: all var(--transition); }
+.toggle.on::after { background: #fff; left: 18px; }
+
+.sched-toggle-row { display: flex; align-items: center; justify-content: space-between; padding: 11px 0; border-bottom: 1px solid var(--border); }
+.sched-toggle-row:last-child { border-bottom: none; }
+
+.save-btn { width: 100%; padding: 11px; border-radius: var(--radius-sm); background: var(--accent); color: #fff; border: none; font-family: 'DM Sans', sans-serif; font-size: 14px; font-weight: 500; cursor: pointer; transition: all var(--transition); margin-top: 16px; }
+.save-btn:hover { background: #4f46e5; }
+
+/* Customize */
+.custom-section { margin-bottom: 22px; }
+.custom-section-title { font-size: 11px; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: var(--text3); margin-bottom: 12px; }
+.color-presets { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+.color-preset { width: 28px; height: 28px; border-radius: 50%; cursor: pointer; border: 2px solid transparent; transition: all var(--transition); position: relative; }
+.color-preset:hover { transform: scale(1.1); }
+.color-preset.selected { border-color: #fff; }
+.font-size-opts { display: flex; gap: 6px; }
+.fs-opt { padding: 5px 12px; border-radius: 6px; border: 1px solid var(--border2); background: var(--bg3); color: var(--text2); font-size: 12px; cursor: pointer; transition: all var(--transition); }
+.fs-opt:hover { border-color: var(--accent-border); color: var(--accent2); }
+.fs-opt.selected { background: var(--accent-bg); border-color: var(--accent-border); color: var(--accent2); }
+
+/* AI Chat */
+.ai-chat-container { display: flex; flex-direction: column; height: calc(100vh - 200px); }
+.ai-chat-messages { flex: 1; overflow-y: auto; padding: 16px 0; display: flex; flex-direction: column; gap: 14px; scroll-behavior: smooth; }
+.chat-msg { display: flex; gap: 10px; align-items: flex-start; }
+.chat-msg.user { flex-direction: row-reverse; }
+.chat-avatar { width: 30px; height: 30px; border-radius: 50%; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700; }
+.chat-avatar.ai { background: linear-gradient(135deg, var(--accent), #a78bfa); color: #fff; }
+.chat-avatar.user { background: var(--bg4); color: var(--text2); border: 1px solid var(--border2); }
+.chat-bubble { max-width: 78%; padding: 11px 15px; border-radius: 14px; font-size: 13.5px; line-height: 1.6; }
+.chat-bubble.ai { background: var(--bg3); border: 1px solid var(--border); border-top-left-radius: 4px; color: var(--text); }
+.chat-bubble.user { background: var(--accent-bg); border: 1px solid var(--accent-border); border-top-right-radius: 4px; color: var(--text); }
+.chat-time { font-size: 10px; color: var(--text3); margin-top: 4px; }
+.chat-msg.user .chat-time { text-align: right; }
+.chat-input-bar { display: flex; gap: 8px; padding-top: 14px; border-top: 1px solid var(--border); align-items: flex-end; }
+.chat-input { flex: 1; background: var(--bg3); border: 1px solid var(--border2); border-radius: 12px; padding: 11px 14px; color: var(--text); font-family: 'DM Sans', sans-serif; font-size: 13.5px; outline: none; resize: none; min-height: 44px; max-height: 120px; transition: border-color var(--transition); line-height: 1.5; }
+.chat-input:focus { border-color: var(--accent-border); box-shadow: 0 0 0 3px var(--accent-bg); }
+.chat-input::placeholder { color: var(--text3); }
+.chat-send { width: 42px; height: 42px; border-radius: 10px; background: var(--accent); border: none; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: all var(--transition); flex-shrink: 0; }
+.chat-send:hover { background: #4f46e5; transform: translateY(-1px); }
+.chat-send:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+.chat-send svg { width: 16px; height: 16px; stroke: #fff; fill: none; stroke-width: 2; }
+.chat-suggestions { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
+.chat-suggestion { padding: 6px 12px; border-radius: 20px; font-size: 12px; border: 1px solid var(--accent-border); background: var(--accent-bg); color: var(--accent2); cursor: pointer; transition: all var(--transition); }
+.chat-suggestion:hover { background: var(--accent); color: #fff; }
+.typing-indicator { display: flex; gap: 4px; padding: 8px 4px; align-items: center; }
+.typing-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--text3); animation: typingBounce 1.2s infinite; }
+.typing-dot:nth-child(2) { animation-delay: 0.2s; }
+.typing-dot:nth-child(3) { animation-delay: 0.4s; }
+@keyframes typingBounce { 0%, 60%, 100% { transform: translateY(0); } 30% { transform: translateY(-6px); } }
+.ai-chat-header-info { display: flex; align-items: center; gap: 12px; padding: 14px 16px; background: var(--bg3); border: 1px solid var(--border); border-radius: var(--radius); margin-bottom: 16px; }
+.ai-avatar-large { width: 42px; height: 42px; border-radius: 12px; background: linear-gradient(135deg, var(--accent), #a78bfa); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.ai-avatar-large svg { width: 20px; height: 20px; stroke: #fff; fill: none; stroke-width: 2; }
+.ai-info-name { font-weight: 600; font-size: 14px; }
+.ai-info-sub { font-size: 12px; color: var(--text3); margin-top: 1px; }
+.ai-online-badge { margin-left: auto; display: flex; align-items: center; gap: 5px; font-size: 11px; color: var(--green); }
+
+/* Toast */
+.toast { position: fixed; bottom: 24px; right: 24px; background: var(--bg2); border: 1px solid var(--border2); border-radius: var(--radius); padding: 14px 18px; font-size: 13px; z-index: 2000; display: flex; align-items: center; gap: 10px; box-shadow: 0 8px 30px rgba(0,0,0,0.4); transform: translateY(100px); opacity: 0; transition: all 0.35s cubic-bezier(0.4,0,0.2,1); }
+.toast.show { transform: translateY(0); opacity: 1; }
+.toast svg { width: 16px; height: 16px; stroke: var(--green); fill: none; stroke-width: 2; flex-shrink: 0; }
+
+</style>
+</head>
+<body>
+
+<!-- Sidebar -->
+<aside class="sidebar">
+  <div class="logo">
+    <div class="logo-mark">
+      <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+    </div>
+    <div class="logo-name">Edu<span>Guard</span> AI</div>
+  </div>
+
+  <div class="nav-section-label">Main</div>
+  <div class="nav-item active" onclick="goto('overview',this)">
+    <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+    Dashboard
+  </div>
+  <div class="nav-item" onclick="goto('risk',this)">
+    <svg viewBox="0 0 24 24"><path d="M12 2l9 18H3L12 2z"/><line x1="12" y1="9" x2="12" y2="13"/><circle cx="12" cy="16" r="0.5" fill="currentColor"/></svg>
+    Risk Prediction
+    <span class="nav-badge">High</span>
+  </div>
+  <div class="nav-item" onclick="goto('behavior',this)">
+    <svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+    Behavior Analysis
+  </div>
+
+  <div class="nav-section-label">Tracking</div>
+  <div class="nav-item" onclick="goto('reading',this)">
+    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3"/></svg>
+    Reading Mode
+  </div>
+  <div class="nav-item" onclick="goto('productivity',this)">
+    <svg viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+    Productivity
+  </div>
+
+  <div class="nav-section-label">Tools</div>
+  <div class="nav-item" onclick="goto('aitutor',this)">
+    <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+    AI Tutor
+    <span class="nav-badge" style="background:var(--accent-bg);color:var(--accent2)">New</span>
+  </div>
+  <div class="nav-item" onclick="openCustomize()">
+    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M4.93 4.93a10 10 0 0 0 0 14.14"/></svg>
+    Customize
+  </div>
+
+  <div class="sidebar-footer">
+    <div class="student-card">
+      <div class="avatar" id="sidebar-avatar">AS</div>
+      <div>
+        <div class="student-name" id="sidebar-name">Alex Student</div>
+        <div class="student-id">ID: 2024-CS-041</div>
+      </div>
+    </div>
+  </div>
+</aside>
+
+<!-- Main -->
+<main class="main">
+
+  <!-- OVERVIEW -->
+  <div id="sec-overview" class="section active">
+    <div class="page-header">
+      <div>
+        <div class="page-title" id="greet-text">Good morning</div>
+        <div class="page-sub">Here's your academic overview — <span id="today-date"></span></div>
+      </div>
+      <div class="header-actions">
+        <div class="chip" onclick="openWeeklyReport()"><svg viewBox="0 0 24 24"><path d="M18 20V10M12 20V4M6 20v-6"/></svg>Weekly Report</div>
+        <div class="chip" onclick="openSchedule()"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>Schedule</div>
+        <div class="chip" onclick="openCustomize()"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14M4.93 4.93a10 10 0 0 0 0 14.14"/></svg>Customize</div>
+      </div>
+    </div>
+
+    <!-- Weekly report enabled banner -->
+    <div id="report-enabled-banner" style="display:none;background:var(--green-bg);border:1px solid rgba(16,185,129,0.2);border-radius:var(--radius-sm);padding:10px 14px;margin-bottom:16px;font-size:12.5px;color:var(--green);align-items:center;gap:8px">
+      <svg viewBox="0 0 24 24" style="width:14px;height:14px;stroke:currentColor;fill:none;stroke-width:2;flex-shrink:0"><polyline points="20 6 9 17 4 12"/></svg>
+      <span>Weekly reports enabled &mdash; next report: <strong id="next-report-time">Monday, 8:00 AM</strong></span>
+    </div>
+
+    <div class="grid4">
+      <div class="metric m-green">
+        <div class="metric-label"><svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>Attendance</div>
+        <div class="metric-value" style="color:var(--green)">78%</div>
+        <div class="metric-change down"><svg viewBox="0 0 24 24" style="width:10px;height:10px;stroke-width:2.5"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg> −4% this month</div>
+      </div>
+      <div class="metric m-accent">
+        <div class="metric-label"><svg viewBox="0 0 24 24"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>Avg Marks</div>
+        <div class="metric-value" style="color:var(--accent2)">62</div>
+        <div class="metric-change down"><svg viewBox="0 0 24 24" style="width:10px;height:10px;stroke-width:2.5"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg> −8 from last term</div>
+      </div>
+      <div class="metric m-red">
+        <div class="metric-label"><svg viewBox="0 0 24 24"><path d="M12 2l9 18H3z"/><line x1="12" y1="9" x2="12" y2="13"/><circle cx="12" cy="16.5" r="0.5" fill="currentColor"/></svg>Risk Score</div>
+        <div class="metric-value" style="color:var(--red)">71</div>
+        <div class="metric-change down"><svg viewBox="0 0 24 24" style="width:10px;height:10px;stroke-width:2.5"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg> High risk zone</div>
+      </div>
+      <div class="metric m-amber">
+        <div class="metric-label"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>Productivity</div>
+        <div class="metric-value" style="color:var(--amber)">55%</div>
+        <div class="metric-change up"><svg viewBox="0 0 24 24" style="width:10px;height:10px;stroke-width:2.5"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg> +5% vs last week</div>
+      </div>
+    </div>
+
+    <div class="grid2">
+      <div class="card">
+        <div class="card-header">
+          <div class="card-title">Performance Trend</div>
+          <div style="display:flex;align-items:center;gap:8px">
+            <div class="live-dot"></div>
+            <span style="font-size:11px;color:var(--green)">Live</span>
+          </div>
+        </div>
+        <div class="legend-row">
+          <div class="legend-item"><div class="legend-swatch" style="background:#818cf8"></div>Actual marks</div>
+          <div class="legend-item"><div class="legend-swatch" style="background:#374151;border:1px dashed #6b7280"></div>Expected</div>
+        </div>
+        <div class="chart-wrap"><canvas id="trendChart" role="img" aria-label="Line chart showing marks trend vs expected over 6 months">Marks: Aug 72, Sep 68, Oct 65, Nov 60, Dec 58, Jan 62. Expected flat at 72.</canvas></div>
+      </div>
+      <div class="card">
+        <div class="card-header"><div class="card-title">Smart Recommendations</div><div class="card-action" onclick="goto('aitutor', document.querySelectorAll('.nav-item')[6])">Ask AI Tutor &#8594;</div></div>
+        <div class="rec-list">
+          <div class="rec-item">
+            <div class="rec-icon" style="background:var(--red-bg);color:var(--red)">
+              <svg viewBox="0 0 24 24"><path d="M12 2l9 18H3z"/><line x1="12" y1="9" x2="12" y2="13"/><circle cx="12" cy="16.5" r="0.5" fill="currentColor"/></svg>
+            </div>
+            <div><div class="rec-title">Attendance alert</div><div class="rec-body">Your attendance dropped to 78%. Attend at least 5 more classes this week to avoid penalty.</div></div>
+          </div>
+          <div class="rec-item">
+            <div class="rec-icon" style="background:var(--amber-bg);color:var(--amber)">
+              <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            </div>
+            <div><div class="rec-title">Overdue submissions</div><div class="rec-body">2 assignments are overdue. Submit immediately to avoid grade penalties.</div></div>
+          </div>
+          <div class="rec-item">
+            <div class="rec-icon" style="background:var(--green-bg);color:var(--green)">
+              <svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+            </div>
+            <div><div class="rec-title">Study consistency</div><div class="rec-body">Study hours are stable. Maintain your daily schedule and try to push to 4h/day.</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- RISK PREDICTION -->
+  <div id="sec-risk" class="section">
+    <div class="page-header">
+      <div>
+        <div class="page-title">Risk Prediction</div>
+        <div class="page-sub">Adjust student data to see real-time risk assessment and study hour targets</div>
+      </div>
+      <div class="header-actions">
+        <div class="chip" onclick="exportRisk()"><svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>Export Report</div>
+      </div>
+    </div>
+
+    <div class="grid2">
+      <!-- LEFT: Input panel -->
+      <div class="card">
+        <div class="card-header"><div class="card-title">Student Data Input</div><span style="font-size:11px;color:var(--text3)">Live prediction</span></div>
+
+        <div class="form-row">
+          <div class="form-label">
+            <span style="display:flex;align-items:center;gap:6px">
+              <svg viewBox="0 0 24 24" style="width:12px;height:12px;stroke:currentColor;fill:none;stroke-width:2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+              Attendance (%)
+            </span>
+            <span id="att-v" style="color:var(--accent2)">78%</span>
+          </div>
+          <input type="range" min="0" max="100" value="78" id="att" oninput="document.getElementById('att-v').textContent=this.value+'%';calcRisk()">
+          <div style="display:flex;justify-content:space-between;font-size:10px;color:var(--text3);margin-top:4px"><span>0%</span><span style="color:var(--red)">≥75% required</span><span>100%</span></div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-label">
+            <span style="display:flex;align-items:center;gap:6px">
+              <svg viewBox="0 0 24 24" style="width:12px;height:12px;stroke:currentColor;fill:none;stroke-width:2"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+              Internal marks (avg / 100)
+            </span>
+            <span id="marks-v" style="color:var(--accent2)">62</span>
+          </div>
+          <input type="range" min="0" max="100" value="62" id="marks" oninput="document.getElementById('marks-v').textContent=this.value;calcRisk()">
+          <div style="display:flex;justify-content:space-between;font-size:10px;color:var(--text3);margin-top:4px"><span>0</span><span style="color:var(--amber)">Pass mark: 50</span><span>100</span></div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-label">
+            <span style="display:flex;align-items:center;gap:6px">
+              <svg viewBox="0 0 24 24" style="width:12px;height:12px;stroke:currentColor;fill:none;stroke-width:2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+              Assignment delay (avg days late)
+            </span>
+            <span id="delay-v" style="color:var(--accent2)">3d</span>
+          </div>
+          <input type="range" min="0" max="14" value="3" id="delay" oninput="document.getElementById('delay-v').textContent=this.value+'d';calcRisk()">
+          <div style="display:flex;justify-content:space-between;font-size:10px;color:var(--text3);margin-top:4px"><span>On time</span><span>7 days late</span><span>14d</span></div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-label">
+            <span style="display:flex;align-items:center;gap:6px">
+              <svg viewBox="0 0 24 24" style="width:12px;height:12px;stroke:currentColor;fill:none;stroke-width:2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              Daily study hours
+            </span>
+            <span id="study-v" style="color:var(--accent2)">3.0h</span>
+          </div>
+          <input type="range" min="0" max="12" step="0.5" value="3" id="study" oninput="document.getElementById('study-v').textContent=parseFloat(this.value).toFixed(1)+'h';calcRisk()">
+          <div style="display:flex;justify-content:space-between;font-size:10px;color:var(--text3);margin-top:4px"><span>0h</span><span>Recommended: 4h</span><span>12h</span></div>
+        </div>
+
+        <div class="sep"></div>
+
+        <!-- Score comparison row -->
+        <div style="font-size:11px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:var(--text3);margin-bottom:10px">Score breakdown</div>
+        <div class="score-compare">
+          <div class="score-cmp-cell">
+            <div class="score-cmp-label">Attendance</div>
+            <div class="score-cmp-val" id="cmp-att" style="color:var(--amber)">−18</div>
+          </div>
+          <div class="score-cmp-cell">
+            <div class="score-cmp-label">Marks</div>
+            <div class="score-cmp-val" id="cmp-marks" style="color:var(--amber)">−10</div>
+          </div>
+          <div class="score-cmp-cell">
+            <div class="score-cmp-label">Habits</div>
+            <div class="score-cmp-val" id="cmp-habits" style="color:var(--red)">−14</div>
+          </div>
+        </div>
+
+        <!-- Risk history sparkline -->
+        <div style="font-size:11px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:var(--text3);margin-bottom:8px;margin-top:4px">Risk history (last 6 weeks)</div>
+        <div class="risk-history-row" id="risk-history">
+          <div class="risk-history-bar" style="height:52%;background:var(--amber)" title="W1: 45"></div>
+          <div class="risk-history-bar" style="height:60%;background:var(--amber)" title="W2: 52"></div>
+          <div class="risk-history-bar" style="height:65%;background:var(--amber)" title="W3: 56"></div>
+          <div class="risk-history-bar" style="height:72%;background:var(--red)" title="W4: 62"></div>
+          <div class="risk-history-bar" style="height:80%;background:var(--red)" title="W5: 68"></div>
+          <div class="risk-history-bar" style="height:83%;background:var(--red)" title="W6: 71 (now)"></div>
+        </div>
+        <div style="display:flex;justify-content:space-between;font-size:10px;color:var(--text3);margin-top:4px"><span>W1</span><span>W2</span><span>W3</span><span>W4</span><span>W5</span><span>Now</span></div>
+      </div>
+
+      <!-- RIGHT: Assessment panel -->
+      <div class="card">
+        <div class="card-header"><div class="card-title">Risk Assessment</div><span class="badge badge-high" id="risk-badge">High Risk</span></div>
+
+        <!-- Gauge -->
+        <div class="risk-gauge-wrap">
+          <svg width="200" height="120" viewBox="0 0 200 120">
+            <defs>
+              <linearGradient id="gaugeGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" style="stop-color:#10b981"/>
+                <stop offset="40%" style="stop-color:#f59e0b"/>
+                <stop offset="75%" style="stop-color:#ef4444"/>
+              </linearGradient>
+            </defs>
+            <!-- Track -->
+            <path d="M 20 110 A 80 80 0 0 1 180 110" stroke="#1e2330" stroke-width="14" fill="none" stroke-linecap="round"/>
+            <!-- Fill arc -->
+            <path id="gauge-arc" d="M 20 110 A 80 80 0 0 1 180 110" stroke="url(#gaugeGrad)" stroke-width="14" fill="none" stroke-linecap="round" stroke-dasharray="251.2" stroke-dashoffset="68"/>
+            <!-- Zone labels -->
+            <text x="18" y="118" fill="#10b981" font-size="9" font-family="DM Sans">Low</text>
+            <text x="87" y="28" fill="#f59e0b" font-size="9" font-family="DM Sans" text-anchor="middle">Med</text>
+            <text x="168" y="118" fill="#ef4444" font-size="9" font-family="DM Sans" text-anchor="end">High</text>
+            <!-- Needle -->
+            <g id="gauge-needle" style="transform-origin:100px 110px;transform:rotate(37deg)">
+              <line x1="100" y1="110" x2="100" y2="40" stroke="#e8eaf0" stroke-width="2" stroke-linecap="round"/>
+              <circle cx="100" cy="110" r="5" fill="#e8eaf0"/>
+            </g>
+            <!-- Score text -->
+            <text id="gauge-score" x="100" y="96" fill="#e8eaf0" font-size="26" font-weight="700" font-family="Syne, sans-serif" text-anchor="middle">71</text>
+            <text x="100" y="110" fill="#555d75" font-size="9" font-family="DM Sans" text-anchor="middle">out of 100</text>
+          </svg>
+        </div>
+
+        <!-- Study hours prediction -->
+        <div class="study-pred-box">
+          <div class="study-pred-icon">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          </div>
+          <div>
+            <div class="study-pred-label">AI Study Target</div>
+            <div class="study-pred-val" id="study-target">4.5 hrs/day needed</div>
+            <div class="study-pred-sub" id="study-gap">Currently studying 3.0h — gap of 1.5h/day</div>
+          </div>
+        </div>
+
+        <!-- Risk factor chips -->
+        <div style="font-size:11px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;color:var(--text3);margin-bottom:10px">Risk factors</div>
+        <div class="factor-chips" id="risk-factors"></div>
+
+        <!-- Action buttons -->
+        <div class="risk-actions">
+          <button class="risk-action-btn primary" onclick="alertTeacher()">
+            <svg viewBox="0 0 24 24"><path d="M22 17H2a3 3 0 0 0 3-3V9a7 7 0 0 1 14 0v5a3 3 0 0 0 3 3z"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+            Alert Teacher
+          </button>
+          <button class="risk-action-btn" onclick="scheduleIntervention()">
+            <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            Schedule Session
+          </button>
+          <button class="risk-action-btn" onclick="goto('aitutor', document.querySelectorAll('.nav-item')[6])">
+            <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+            Ask AI Tutor
+          </button>
+          <button class="risk-action-btn" onclick="exportRisk()">
+            <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+            Export PDF
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- BEHAVIOR ANALYSIS -->
+  <div id="sec-behavior" class="section">
+    <div class="page-header">
+      <div>
+        <div class="page-title">Behavior Analysis</div>
+        <div class="page-sub">Early warning pattern detection from behavioral trends</div>
+      </div>
+    </div>
+    <div class="grid2">
+      <div class="card">
+        <div class="card-header"><div class="card-title">Attendance Trend (8 weeks)</div></div>
+        <div class="chart-wrap"><canvas id="attChart" role="img" aria-label="Attendance percentage over 8 weeks showing gradual decline">Attendance declining from 92% in week 1 to 72% in week 8.</canvas></div>
+      </div>
+      <div class="card">
+        <div class="card-header"><div class="card-title">Assignment Delay Trend</div></div>
+        <div class="chart-wrap"><canvas id="delayChart" role="img" aria-label="Assignment submission delay in days increasing over 8 weeks">Delay increasing from 1 day in week 1 to 5 days in week 8.</canvas></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-header">
+        <div class="card-title">Early Risk Detection Summary</div>
+        <span class="badge badge-high">2 deviations flagged</span>
+      </div>
+      <div style="display:flex;gap:20px;align-items:flex-start">
+        <div style="flex:1">
+          <div class="h-bar-row">
+            <div class="h-bar-item">
+              <div class="h-bar-top"><span>Attendance deviation</span><span style="color:var(--red)">−14% vs expected</span></div>
+              <div class="h-bar-track"><div class="h-bar-fill" style="width:78%;background:var(--red)"></div></div>
+            </div>
+            <div class="h-bar-item">
+              <div class="h-bar-top"><span>Delay increase</span><span style="color:var(--amber)">1d → 5d in 4 weeks</span></div>
+              <div class="h-bar-track"><div class="h-bar-fill" style="width:60%;background:var(--amber)"></div></div>
+            </div>
+            <div class="h-bar-item">
+              <div class="h-bar-top"><span>Study hours deviation</span><span style="color:var(--green)">Within normal range</span></div>
+              <div class="h-bar-track"><div class="h-bar-fill" style="width:20%;background:var(--green)"></div></div>
+            </div>
+          </div>
+        </div>
+        <div style="text-align:center;min-width:120px;padding:8px">
+          <div style="font-size:11px;color:var(--text3);text-transform:uppercase;letter-spacing:0.06em;font-weight:600;margin-bottom:8px">Behavioral Risk</div>
+          <div style="font-family:'Syne',sans-serif;font-size:30px;font-weight:700;color:var(--red);line-height:1">Early</div>
+          <div style="font-size:11px;color:var(--text3);margin-bottom:12px">risk flagged</div>
+          <span class="badge badge-high">Action needed</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- READING MODE -->
+  <div id="sec-reading" class="section">
+    <div class="page-header">
+      <div>
+        <div class="page-title">Reading Mode</div>
+        <div class="page-sub">Camera-based focus tracking — activate to begin your study session</div>
+      </div>
+    </div>
+    <div class="grid2">
+      <div class="card">
+        <div class="card-header"><div class="card-title">Camera Feed</div><div id="cam-live" style="display:none;align-items:center;gap:6px"><div class="live-dot"></div><span style="font-size:11px;color:var(--green)">Live</span></div></div>
+        <div id="cam-placeholder" class="cam-placeholder">
+          <svg viewBox="0 0 24 24"><path d="M23 7l-7 5 7 5V7z"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
+          Camera inactive
+        </div>
+        <video id="cam-video" autoplay muted playsinline style="display:none"></video>
+        <div style="margin-top:14px;display:flex;gap:8px">
+          <button class="btn btn-primary" id="start-btn" onclick="startCam()">
+            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="3"/></svg>
+            Start Reading Mode
+          </button>
+          <button class="btn btn-ghost" id="stop-btn" style="display:none" onclick="stopCam()">Stop</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header"><div class="card-title">Focus Status</div></div>
+        <div class="focus-status-box fs-waiting" id="focus-box">Waiting to start session...</div>
+        <div class="stat-row">
+          <div class="stat-cell">
+            <div class="stat-cell-label">Focused Time</div>
+            <div class="stat-cell-val" style="color:var(--green)" id="foc-time">0:00</div>
+          </div>
+          <div class="stat-cell">
+            <div class="stat-cell-label">Distracted Time</div>
+            <div class="stat-cell-val" style="color:var(--red)" id="dis-time">0:00</div>
+          </div>
+        </div>
+        <div class="sep"></div>
+        <div class="card-title" style="margin-bottom:16px">Session Productivity</div>
+        <div class="focus-ring">
+          <svg viewBox="0 0 130 130" width="130" height="130">
+            <circle cx="65" cy="65" r="54" fill="none" stroke="#1e2330" stroke-width="10"/>
+            <circle cx="65" cy="65" r="54" fill="none" stroke="#6366f1" stroke-width="10"
+              stroke-dasharray="339" stroke-dashoffset="339"
+              stroke-linecap="round" id="prod-ring"
+              transform="rotate(-90 65 65)"
+              style="transition:stroke-dashoffset 0.5s cubic-bezier(0.4,0,0.2,1)"/>
+            <text x="65" y="60" text-anchor="middle" font-size="24" font-weight="700"
+              fill="#e8eaf0" font-family="Syne,sans-serif" id="prod-pct">0%</text>
+            <text x="65" y="76" text-anchor="middle" font-size="11"
+              fill="#555d75" font-family="DM Sans,sans-serif">productive</text>
+          </svg>
+        </div>
+        <div class="distraction-warn" id="dis-warn">High distraction detected — please refocus now</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PRODUCTIVITY -->
+  <div id="sec-productivity" class="section">
+    <div class="page-header">
+      <div>
+        <div class="page-title">Productivity Score</div>
+        <div class="page-sub">Weekly breakdown and study pattern analysis</div>
+      </div>
+    </div>
+    <div class="grid4">
+      <div class="metric m-accent">
+        <div class="metric-label">This Week</div>
+        <div class="metric-value" style="color:var(--accent2)">55%</div>
+        <div class="metric-change down">Below 70% target</div>
+      </div>
+      <div class="metric m-green">
+        <div class="metric-label">Best Day</div>
+        <div class="metric-value" style="color:var(--green)">82%</div>
+        <div class="metric-change up">Wednesday</div>
+      </div>
+      <div class="metric">
+        <div class="metric-label">Study Streak</div>
+        <div class="metric-value">3 days</div>
+        <div class="metric-change">Keep it going!</div>
+      </div>
+      <div class="metric">
+        <div class="metric-label">Avg Focus Block</div>
+        <div class="metric-value">22 min</div>
+        <div class="metric-change">Goal: 25 min</div>
+      </div>
+    </div>
+    <div class="grid2">
+      <div class="card">
+        <div class="card-header"><div class="card-title">Daily Productivity (this week)</div></div>
+        <div class="chart-wrap" style="height:220px"><canvas id="prodChart" role="img" aria-label="Bar chart of daily productivity from Monday to Sunday">Mon 70%, Tue 55%, Wed 82%, Thu 40%, Fri 60%, Sat 45%, Sun 35%.</canvas></div>
+      </div>
+      <div class="card">
+        <div class="card-header"><div class="card-title">Focus vs Distraction</div></div>
+        <div class="legend-row" style="margin-bottom:12px">
+          <div class="legend-item"><div class="legend-swatch" style="background:#10b981"></div>Focused 55%</div>
+          <div class="legend-item"><div class="legend-swatch" style="background:#f59e0b"></div>Distracted 28%</div>
+          <div class="legend-item"><div class="legend-swatch" style="background:#ef4444"></div>High distraction 17%</div>
+        </div>
+        <div class="chart-wrap" style="height:180px"><canvas id="focusPie" role="img" aria-label="Doughnut chart showing focus breakdown">Focused 55%, distracted 28%, high distraction 17%.</canvas></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- AI TUTOR -->
+  <div id="sec-aitutor" class="section">
+    <div class="page-header">
+      <div>
+        <div class="page-title">AI Tutor</div>
+        <div class="page-sub">Ask any academic question &mdash; get instant AI-powered answers</div>
+      </div>
+      <div class="header-actions">
+        <div class="chip" onclick="clearChat()"><svg viewBox="0 0 24 24"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 .49-3.31"/></svg>Clear Chat</div>
+      </div>
+    </div>
+    <div class="ai-chat-header-info">
+      <div class="ai-avatar-large"><svg viewBox="0 0 24 24"><path d="M12 2a2 2 0 0 1 2 2c0 .74-.4 1.39-1 1.73V7h1a7 7 0 0 1 7 7h1a1 1 0 0 1 1 1v3a1 1 0 0 1-1 1h-1v1a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-1H2a1 1 0 0 1-1-1v-3a1 1 0 0 1 1-1h1a7 7 0 0 1 7-7h1V5.73c-.6-.34-1-.99-1-1.73a2 2 0 0 1 2-2z"/></svg></div>
+      <div>
+        <div class="ai-info-name">EduGuard AI Tutor</div>
+        <div class="ai-info-sub">Powered by Claude &middot; Specialised in academics, study tips, and concept explanations</div>
+      </div>
+      <div class="ai-online-badge"><div class="live-dot"></div>Online</div>
+    </div>
+    <div class="ai-chat-container">
+      <div id="chat-messages" class="ai-chat-messages">
+        <div class="chat-msg">
+          <div class="chat-avatar ai">AI</div>
+          <div>
+            <div class="chat-bubble ai">
+              Hi Alex! I'm your EduGuard AI Tutor. I can help you with:<br><br>
+              &bull; <strong>Subject doubts</strong> &mdash; Math, Science, CS, History, and more<br>
+              &bull; <strong>Study strategies</strong> &mdash; How to improve focus and retention<br>
+              &bull; <strong>Assignment help</strong> &mdash; Explain concepts and review approaches<br>
+              &bull; <strong>Exam prep</strong> &mdash; Practice questions and key topics<br><br>
+              Your current risk score is <strong style="color:var(--red)">71/100</strong>. Ask me how to bring it down!
+            </div>
+            <div class="chat-time">Just now</div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div style="font-size:11px;color:var(--text3);font-weight:600;text-transform:uppercase;letter-spacing:0.06em;margin-bottom:8px">Quick questions</div>
+        <div class="chat-suggestions">
+          <div class="chat-suggestion" onclick="sendSuggestion(this)">How to improve my attendance?</div>
+          <div class="chat-suggestion" onclick="sendSuggestion(this)">Explain photosynthesis simply</div>
+          <div class="chat-suggestion" onclick="sendSuggestion(this)">How to solve quadratic equations?</div>
+          <div class="chat-suggestion" onclick="sendSuggestion(this)">Best study techniques for exams</div>
+          <div class="chat-suggestion" onclick="sendSuggestion(this)">Why is my risk score high?</div>
+        </div>
+        <div class="chat-input-bar">
+          <textarea class="chat-input" id="chat-input" placeholder="Ask any doubt or question..." rows="1"
+            onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendChat()}"
+            oninput="this.style.height='auto';this.style.height=Math.min(this.scrollHeight,120)+'px'"></textarea>
+          <button class="chat-send" id="chat-send-btn" onclick="sendChat()">
+            <svg viewBox="0 0 24 24"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<!-- WEEKLY REPORT MODAL -->
+<div class="modal-overlay" id="modal-weekly">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title">Weekly Report</div>
+      <div class="modal-close" onclick="closeModal('modal-weekly')"><svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></div>
+    </div>
+    <div style="background:var(--bg3);border:1px solid var(--border);border-radius:var(--radius-sm);padding:14px 16px;margin-bottom:16px">
+      <div style="display:flex;align-items:center;justify-content:space-between">
+        <div>
+          <div style="font-size:13px;font-weight:500">Enable Weekly Reports</div>
+          <div style="font-size:11px;color:var(--text3);margin-top:2px">Get a detailed summary every week</div>
+        </div>
+        <div class="toggle on" id="weekly-toggle" onclick="toggleWeeklyReport(this)"></div>
+      </div>
+    </div>
+    <div class="report-section-title">View Report</div>
+    <div class="report-week-selector">
+      <div class="week-btn active" onclick="selectWeek(this,'current')">This Week</div>
+      <div class="week-btn" onclick="selectWeek(this,'w1')">Week 1 (Jan 6-12)</div>
+      <div class="week-btn" onclick="selectWeek(this,'w2')">Week 2 (Dec 30-Jan 5)</div>
+      <div class="week-btn" onclick="selectWeek(this,'w3')">Week 3 (Dec 23-29)</div>
+    </div>
+    <div id="report-content">
+      <div class="report-section-title">Performance Summary</div>
+      <div class="report-stat-grid">
+        <div class="report-stat"><div class="report-stat-val" style="color:var(--green)" id="r-attendance">78%</div><div class="report-stat-lbl">Attendance</div></div>
+        <div class="report-stat"><div class="report-stat-val" style="color:var(--accent2)" id="r-marks">62</div><div class="report-stat-lbl">Avg Marks</div></div>
+        <div class="report-stat"><div class="report-stat-val" style="color:var(--amber)" id="r-productivity">55%</div><div class="report-stat-lbl">Productivity</div></div>
+      </div>
+      <div class="report-section-title">AI Insights</div>
+      <div class="report-insight" style="color:var(--red)"><svg viewBox="0 0 24 24"><path d="M12 2l9 18H3z"/><line x1="12" y1="9" x2="12" y2="13"/><circle cx="12" cy="16.5" r="0.5" fill="currentColor"/></svg><span id="r-insight1">Attendance dropped 4% &mdash; you missed 3 classes this week. Attendance below 75% risks academic penalty.</span></div>
+      <div class="report-insight" style="color:var(--amber)"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg><span id="r-insight2">2 assignments submitted late this week (avg 3 days delay). Submit by deadline to protect your grade.</span></div>
+      <div class="report-insight" style="color:var(--green)"><svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg><span id="r-insight3">Study hours improved slightly (+0.3h avg). Wednesday was your most productive day at 82%.</span></div>
+      <div class="report-section-title">Risk Trend This Week</div>
+      <div style="display:flex;align-items:flex-end;gap:4px;height:60px;margin-bottom:6px">
+        <div style="flex:1;background:var(--amber);border-radius:3px 3px 0 0;height:45%"></div>
+        <div style="flex:1;background:var(--amber);border-radius:3px 3px 0 0;height:55%"></div>
+        <div style="flex:1;background:var(--amber);border-radius:3px 3px 0 0;height:62%"></div>
+        <div style="flex:1;background:var(--red);border-radius:3px 3px 0 0;height:70%"></div>
+        <div style="flex:1;background:var(--red);border-radius:3px 3px 0 0;height:80%"></div>
+        <div style="flex:1;background:var(--red);border-radius:3px 3px 0 0;height:83%"></div>
+        <div style="flex:1;background:var(--red);border-radius:3px 3px 0 0;height:83%;opacity:0.4"></div>
+      </div>
+      <div style="display:flex;justify-content:space-between;font-size:10px;color:var(--text3)"><span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span></div>
+    </div>
+    <button class="save-btn" onclick="downloadReport()">Download Report PDF</button>
+  </div>
+</div>
+
+<!-- SCHEDULE MODAL -->
+<div class="modal-overlay" id="modal-schedule">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title">Schedule Settings</div>
+      <div class="modal-close" onclick="closeModal('modal-schedule')"><svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></div>
+    </div>
+    <div class="report-section-title">Report Schedule</div>
+    <div style="background:var(--bg3);border:1px solid var(--border);border-radius:var(--radius-sm);padding:16px">
+      <div class="sched-toggle-row">
+        <div style="font-size:13px;color:var(--text2)">Weekly report day</div>
+        <select class="time-input" id="sched-day" onchange="updateNextReportTime()">
+          <option>Monday</option><option>Tuesday</option><option>Wednesday</option><option>Thursday</option><option>Friday</option><option>Saturday</option><option>Sunday</option>
+        </select>
+      </div>
+      <div class="sched-toggle-row">
+        <div style="font-size:13px;color:var(--text2)">Delivery time</div>
+        <input type="time" class="time-input" id="sched-time" value="08:00" onchange="updateNextReportTime()">
+      </div>
+      <div class="sched-toggle-row">
+        <div style="font-size:13px;color:var(--text2)">Alert notifications time</div>
+        <input type="time" class="time-input" id="alert-time" value="09:00">
+      </div>
+    </div>
+    <div class="report-section-title" style="margin-top:18px">Notification Preferences</div>
+    <div style="background:var(--bg3);border:1px solid var(--border);border-radius:var(--radius-sm);padding:16px">
+      <div class="toggle-row"><div><div class="toggle-label">Risk alert notifications</div><div class="toggle-sub">Notify when risk score exceeds threshold</div></div><div class="toggle on" onclick="this.classList.toggle('on')"></div></div>
+      <div class="toggle-row"><div><div class="toggle-label">Assignment reminders</div><div class="toggle-sub">24h before assignment due dates</div></div><div class="toggle on" onclick="this.classList.toggle('on')"></div></div>
+      <div class="toggle-row"><div><div class="toggle-label">Daily study reminder</div><div class="toggle-sub">Prompt to log study hours</div></div><div class="toggle" onclick="this.classList.toggle('on')"></div></div>
+      <div class="toggle-row"><div><div class="toggle-label">Attendance warnings</div><div class="toggle-sub">Alert when attendance drops below 75%</div></div><div class="toggle on" onclick="this.classList.toggle('on')"></div></div>
+    </div>
+    <div class="report-section-title" style="margin-top:18px">Study Session Times</div>
+    <div style="background:var(--bg3);border:1px solid var(--border);border-radius:var(--radius-sm);padding:16px">
+      <div class="sched-toggle-row"><div style="font-size:13px;color:var(--text2)">Morning study block</div><div style="display:flex;gap:6px;align-items:center"><input type="time" class="time-input" value="06:00" style="width:90px"><span style="color:var(--text3);font-size:12px">to</span><input type="time" class="time-input" value="08:00" style="width:90px"></div></div>
+      <div class="sched-toggle-row"><div style="font-size:13px;color:var(--text2)">Evening study block</div><div style="display:flex;gap:6px;align-items:center"><input type="time" class="time-input" value="18:00" style="width:90px"><span style="color:var(--text3);font-size:12px">to</span><input type="time" class="time-input" value="21:00" style="width:90px"></div></div>
+    </div>
+    <button class="save-btn" onclick="saveSchedule()">Save Schedule</button>
+  </div>
+</div>
+
+<!-- CUSTOMIZE MODAL -->
+<div class="modal-overlay" id="modal-customize">
+  <div class="modal">
+    <div class="modal-header">
+      <div class="modal-title">Customize</div>
+      <div class="modal-close" onclick="closeModal('modal-customize')"><svg viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></div>
+    </div>
+    <div class="custom-section">
+      <div class="custom-section-title">Profile</div>
+      <div style="display:flex;gap:12px;align-items:center;margin-bottom:12px">
+        <div class="avatar" id="preview-avatar" style="width:48px;height:48px;font-size:16px;border-radius:14px">AS</div>
+        <div style="flex:1">
+          <div style="font-size:12px;color:var(--text3);margin-bottom:6px">Display Name</div>
+          <input type="text" id="custom-name" value="Alex Student" placeholder="Your name" style="background:var(--bg4);border:1px solid var(--border2);border-radius:var(--radius-sm);color:var(--text);font-family:'DM Sans',sans-serif;font-size:13px;padding:8px 12px;outline:none;width:100%;transition:all var(--transition)" oninput="updateName(this.value)">
+        </div>
+      </div>
+    </div>
+    <div class="custom-section">
+      <div class="custom-section-title">Accent Color</div>
+      <div class="color-presets">
+        <div class="color-preset selected" style="background:#6366f1" data-color="#6366f1" data-color2="#818cf8" onclick="setAccent(this)" title="Indigo"></div>
+        <div class="color-preset" style="background:#8b5cf6" data-color="#8b5cf6" data-color2="#a78bfa" onclick="setAccent(this)" title="Violet"></div>
+        <div class="color-preset" style="background:#ec4899" data-color="#ec4899" data-color2="#f472b6" onclick="setAccent(this)" title="Pink"></div>
+        <div class="color-preset" style="background:#10b981" data-color="#10b981" data-color2="#34d399" onclick="setAccent(this)" title="Emerald"></div>
+        <div class="color-preset" style="background:#f59e0b" data-color="#f59e0b" data-color2="#fbbf24" onclick="setAccent(this)" title="Amber"></div>
+        <div class="color-preset" style="background:#3b82f6" data-color="#3b82f6" data-color2="#60a5fa" onclick="setAccent(this)" title="Blue"></div>
+        <div class="color-preset" style="background:#ef4444" data-color="#ef4444" data-color2="#f87171" onclick="setAccent(this)" title="Red"></div>
+        <div class="color-preset" style="background:#14b8a6" data-color="#14b8a6" data-color2="#2dd4bf" onclick="setAccent(this)" title="Teal"></div>
+      </div>
+    </div>
+    <div class="custom-section">
+      <div class="custom-section-title">Font Size</div>
+      <div class="font-size-opts">
+        <div class="fs-opt" onclick="setFontSize('13px',this)">Small</div>
+        <div class="fs-opt selected" onclick="setFontSize('14px',this)">Medium</div>
+        <div class="fs-opt" onclick="setFontSize('15.5px',this)">Large</div>
+        <div class="fs-opt" onclick="setFontSize('17px',this)">X-Large</div>
+      </div>
+    </div>
+    <div class="custom-section">
+      <div class="custom-section-title">Display Options</div>
+      <div style="background:var(--bg3);border:1px solid var(--border);border-radius:var(--radius-sm);padding:14px 16px">
+        <div class="toggle-row"><div><div class="toggle-label">Compact Mode</div><div class="toggle-sub">Reduce padding and spacing</div></div><div class="toggle" id="compact-toggle" onclick="toggleCompact(this)"></div></div>
+        <div class="toggle-row"><div><div class="toggle-label">Animations</div><div class="toggle-sub">Fade-in and hover transitions</div></div><div class="toggle on" onclick="this.classList.toggle('on')"></div></div>
+        <div class="toggle-row"><div><div class="toggle-label">Show Risk Badge</div><div class="toggle-sub">Display risk badge in sidebar</div></div><div class="toggle on" id="badge-toggle" onclick="toggleNavBadge(this)"></div></div>
+      </div>
+    </div>
+    <button class="save-btn" onclick="saveCustomize()">Save &amp; Apply</button>
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast">
+  <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>
+  <span id="toast-msg">Saved!</span>
+</div>
+
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+const hr = new Date().getHours();
+document.getElementById('greet-text').textContent =
+  hr < 12 ? 'Good morning, Alex' : hr < 17 ? 'Good afternoon, Alex' : 'Good evening, Alex';
+document.getElementById('today-date').textContent =
+  new Date().toLocaleDateString('en-US', {weekday:'long', year:'numeric', month:'long', day:'numeric'});
+
+function goto(s, el) {
+  document.querySelectorAll('.section').forEach(x => x.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(x => x.classList.remove('active'));
+  document.getElementById('sec-' + s).classList.add('active');
+  el.classList.add('active');
+  if (s === 'overview' && !window._t1) drawTrend();
+  if (s === 'behavior' && !window._t2) drawBehavior();
+  if (s === 'productivity' && !window._t3) drawProd();
+}
+
+const chartOpts = {
+  responsive: true, maintainAspectRatio: false,
+  plugins: { legend: { display: false } },
+  scales: {
+    x: { ticks: { color: '#555d75', font: { size: 11, family: 'DM Sans' } }, grid: { color: 'rgba(255,255,255,0.04)' }, border: { color: 'rgba(255,255,255,0.06)' } },
+    y: { ticks: { color: '#555d75', font: { size: 11, family: 'DM Sans' } }, grid: { color: 'rgba(255,255,255,0.04)' }, border: { color: 'rgba(255,255,255,0.06)' } }
+  }
+};
+
+function drawTrend() {
+  window._t1 = true;
+  new Chart(document.getElementById('trendChart'), {
+    type: 'line',
+    data: {
+      labels: ['Aug', 'Sep', 'Oct', 'Nov', 'Dec', 'Jan'],
+      datasets: [
+        { label: 'Actual', data: [72, 68, 65, 60, 58, 62], borderColor: '#818cf8', backgroundColor: 'rgba(129,140,248,0.08)', tension: 0.45, fill: true, pointRadius: 4, pointBackgroundColor: '#818cf8', pointBorderColor: '#0d0f14', pointBorderWidth: 2 },
+        { label: 'Expected', data: [72, 72, 72, 72, 72, 72], borderColor: '#374151', borderDash: [5, 4], tension: 0, fill: false, pointRadius: 0 }
+      ]
+    },
+    options: { ...chartOpts, scales: { ...chartOpts.scales, y: { ...chartOpts.scales.y, min: 40, max: 90 } } }
+  });
+}
+
+function drawBehavior() {
+  window._t2 = true;
+  new Chart(document.getElementById('attChart'), {
+    type: 'line',
+    data: {
+      labels: ['W1','W2','W3','W4','W5','W6','W7','W8'],
+      datasets: [
+        { label: 'Actual', data: [92,90,88,84,80,78,75,72], borderColor: '#ef4444', backgroundColor: 'rgba(239,68,68,0.07)', tension: 0.4, fill: true, pointRadius: 3, pointBackgroundColor: '#ef4444' },
+        { label: 'Expected', data: [90,90,90,90,90,90,90,90], borderColor: '#374151', borderDash: [4,4], fill: false, pointRadius: 0 }
+      ]
+    },
+    options: { ...chartOpts, scales: { ...chartOpts.scales, y: { ...chartOpts.scales.y, min: 50, max: 100 } } }
+  });
+  new Chart(document.getElementById('delayChart'), {
+    type: 'bar',
+    data: {
+      labels: ['W1','W2','W3','W4','W5','W6','W7','W8'],
+      datasets: [{ data: [1,1,2,2,3,4,4,5], backgroundColor: 'rgba(245,158,11,0.7)', borderColor: '#f59e0b', borderWidth: 1, borderRadius: 4 }]
+    },
+    options: { ...chartOpts, scales: { ...chartOpts.scales, y: { ...chartOpts.scales.y, min: 0, max: 7 } } }
+  });
+}
+
+function drawProd() {
+  window._t3 = true;
+  new Chart(document.getElementById('prodChart'), {
+    type: 'bar',
+    data: {
+      labels: ['Mon','Tue','Wed','Thu','Fri','Sat','Sun'],
+      datasets: [{ data: [70,55,82,40,60,45,35], backgroundColor: ['rgba(99,102,241,0.7)','rgba(99,102,241,0.7)','rgba(16,185,129,0.7)','rgba(239,68,68,0.7)','rgba(99,102,241,0.7)','rgba(245,158,11,0.7)','rgba(245,158,11,0.7)'], borderColor: ['#6366f1','#6366f1','#10b981','#ef4444','#6366f1','#f59e0b','#f59e0b'], borderWidth: 1, borderRadius: 6 }]
+    },
+    options: { ...chartOpts, scales: { ...chartOpts.scales, y: { ...chartOpts.scales.y, min: 0, max: 100 } } }
+  });
+  new Chart(document.getElementById('focusPie'), {
+    type: 'doughnut',
+    data: {
+      labels: ['Focused','Distracted','High Distraction'],
+      datasets: [{ data: [55,28,17], backgroundColor: ['rgba(16,185,129,0.8)','rgba(245,158,11,0.8)','rgba(239,68,68,0.8)'], borderColor: ['#10b981','#f59e0b','#ef4444'], borderWidth: 1 }]
+    },
+    options: { responsive: true, maintainAspectRatio: false, cutout: '62%', plugins: { legend: { display: false } } }
+  });
+}
+
+function calcRisk() {
+  const att = parseInt(document.getElementById('att').value);
+  const marks = parseInt(document.getElementById('marks').value);
+  const delay = parseInt(document.getElementById('delay').value);
+  const study = parseFloat(document.getElementById('study').value);
+
+  // Score components
+  let attScore = 0, marksScore = 0, habitsScore = 0;
+  if (att < 60) attScore = 30; else if (att < 75) attScore = 18; else if (att < 85) attScore = 8;
+  if (marks < 40) marksScore = 30; else if (marks < 55) marksScore = 20; else if (marks < 70) marksScore = 10;
+  habitsScore += Math.min(delay * 3, 14);
+  if (study < 1) habitsScore += 20; else if (study < 2) habitsScore += 12; else if (study < 4) habitsScore += 5;
+  const score = Math.min(attScore + marksScore + habitsScore, 100);
+
+  // Breakdown cells
+  const cmpAtt = document.getElementById('cmp-att');
+  const cmpMarks = document.getElementById('cmp-marks');
+  const cmpHabits = document.getElementById('cmp-habits');
+  cmpAtt.textContent = '−' + attScore;
+  cmpMarks.textContent = '−' + marksScore;
+  cmpHabits.textContent = '−' + habitsScore;
+  cmpAtt.style.color = attScore >= 18 ? 'var(--red)' : attScore >= 8 ? 'var(--amber)' : 'var(--green)';
+  cmpMarks.style.color = marksScore >= 20 ? 'var(--red)' : marksScore >= 10 ? 'var(--amber)' : 'var(--green)';
+  cmpHabits.style.color = habitsScore >= 14 ? 'var(--red)' : habitsScore >= 7 ? 'var(--amber)' : 'var(--green)';
+
+  // Badge & color
+  let col, bcls, blbl;
+  if (score >= 60) { col = 'var(--red)'; bcls = 'badge badge-high'; blbl = 'High Risk'; }
+  else if (score >= 35) { col = 'var(--amber)'; bcls = 'badge badge-med'; blbl = 'Medium Risk'; }
+  else { col = 'var(--green)'; bcls = 'badge badge-low'; blbl = 'Low Risk'; }
+  const badge = document.getElementById('risk-badge');
+  badge.className = bcls; badge.textContent = blbl;
+
+  // Update gauge needle (−90deg = 0, +90deg = 100)
+  const angle = -90 + (score / 100) * 180;
+  document.getElementById('gauge-needle').style.transform = `rotate(${angle}deg)`;
+  document.getElementById('gauge-score').textContent = score;
+
+  // Gauge arc dash: total arc length = 251.2, show filled portion
+  const filled = 251.2 * (score / 100);
+  document.getElementById('gauge-arc').setAttribute('stroke-dashoffset', 251.2 - filled);
+
+  // Study hours prediction (AI model: required = base − marks bonus + att penalty)
+  const requiredStudy = Math.max(1.5, Math.min(8, 4 + (70 - marks) * 0.04 + (80 - att) * 0.05));
+  const gap = Math.max(0, requiredStudy - study);
+  document.getElementById('study-target').textContent = requiredStudy.toFixed(1) + ' hrs/day needed';
+  document.getElementById('study-gap').textContent = gap > 0
+    ? `Currently studying ${study.toFixed(1)}h — gap of ${gap.toFixed(1)}h/day`
+    : `On track — studying ${study.toFixed(1)}h exceeds target`;
+
+  // Factor chips
+  const factors = [];
+  if (att < 75) factors.push({ icon: '<path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/>', title: 'Low attendance', sub: att + '% — below 75% threshold', weight: attScore, c: att < 60 ? '#ef4444' : '#f59e0b', bg: att < 60 ? 'var(--red-bg)' : 'var(--amber-bg)' });
+  if (marks < 60) factors.push({ icon: '<path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/>', title: 'Below-average marks', sub: marks + '/100 — needs improvement', weight: marksScore, c: marks < 45 ? '#ef4444' : '#f59e0b', bg: marks < 45 ? 'var(--red-bg)' : 'var(--amber-bg)' });
+  if (delay > 2) factors.push({ icon: '<rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/>', title: 'Assignment delays', sub: delay + 'd avg late — submit earlier', weight: Math.min(delay * 3, 14), c: delay > 6 ? '#ef4444' : '#f59e0b', bg: delay > 6 ? 'var(--red-bg)' : 'var(--amber-bg)' });
+  if (study < 3) factors.push({ icon: '<circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>', title: 'Insufficient study time', sub: study.toFixed(1) + 'h/day — target is ' + requiredStudy.toFixed(1) + 'h', weight: study < 1 ? 20 : study < 2 ? 12 : 5, c: study < 1.5 ? '#ef4444' : '#f59e0b', bg: study < 1.5 ? 'var(--red-bg)' : 'var(--amber-bg)' });
+  if (factors.length === 0) factors.push({ icon: '<polyline points="20 6 9 17 4 12"/>', title: 'No significant risk factors', sub: 'Student is on track — great work!', weight: 0, c: '#10b981', bg: 'var(--green-bg)' });
+
+  document.getElementById('risk-factors').innerHTML = factors.map(f => `
+    <div class="factor-chip">
+      <div class="factor-chip-icon" style="background:${f.bg};color:${f.c}">
+        <svg viewBox="0 0 24 24">${f.icon}</svg>
+      </div>
+      <div class="factor-chip-body">
+        <div class="factor-chip-title" style="color:${f.c}">${f.title}</div>
+        <div class="factor-chip-sub">${f.sub}</div>
+      </div>
+      <div class="factor-chip-weight" style="color:${f.c}">+${f.weight}</div>
+    </div>
+  `).join('');
+}
+
+function alertTeacher() {
+  const score = parseInt(document.getElementById('gauge-score').textContent);
+  alert('Teacher alert sent!\n\nStudent: Alex Student (2024-CS-041)\nRisk Score: ' + score + '/100\nAction: Counsellor notified for immediate check-in.');
+}
+
+function scheduleIntervention() {
+  alert('Intervention session scheduled!\n\nA study support session has been booked for tomorrow at 10:00 AM with the academic advisor.');
+}
+
+function viewRecommendations() {
+  goto('overview', document.querySelectorAll('.nav-item')[0]);
+}
+
+function exportRisk() {
+  alert('Exporting risk report as PDF...\n\nThis would generate a detailed report with all risk factors, charts, and recommended interventions for Alex Student.');
+}
+
+calcRisk();
+drawTrend();
+
+// ── Modals ──
+function openModal(id) { document.getElementById(id).classList.add('open'); }
+function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+document.querySelectorAll('.modal-overlay').forEach(o => {
+  o.addEventListener('click', e => { if (e.target === o) o.classList.remove('open'); });
+});
+
+// ── Weekly Report ──
+function openWeeklyReport() { openModal('modal-weekly'); }
+function openSchedule() { openModal('modal-schedule'); }
+function openCustomize() { openModal('modal-customize'); }
+
+function toggleWeeklyReport(el) {
+  el.classList.toggle('on');
+  const enabled = el.classList.contains('on');
+  const banner = document.getElementById('report-enabled-banner');
+  banner.style.display = enabled ? 'flex' : 'none';
+  if (enabled) updateNextReportTime();
+  showToast(enabled ? 'Weekly reports enabled!' : 'Weekly reports disabled');
+}
+
+function updateNextReportTime() {
+  const dayEl = document.getElementById('sched-day');
+  const timeEl = document.getElementById('sched-time');
+  if (!dayEl || !timeEl) return;
+  const day = dayEl.value;
+  const time = timeEl.value;
+  const [h, m] = time.split(':');
+  const ampm = parseInt(h) >= 12 ? 'PM' : 'AM';
+  const h12 = parseInt(h) % 12 || 12;
+  const el = document.getElementById('next-report-time');
+  if (el) el.textContent = day + ', ' + h12 + ':' + m + ' ' + ampm;
+}
+
+// Show banner on load (enabled by default)
+setTimeout(() => {
+  document.getElementById('report-enabled-banner').style.display = 'flex';
+  updateNextReportTime();
+}, 100);
+
+const weekData = {
+  current: { att: '78%', marks: '62', prod: '55%', i1: 'Attendance dropped 4% — you missed 3 classes this week. Attendance below 75% risks academic penalty.', i2: '2 assignments submitted late this week (avg 3 days delay). Submit by deadline to protect your grade.', i3: 'Study hours improved slightly (+0.3h avg). Wednesday was your most productive day at 82%.' },
+  w1: { att: '82%', marks: '65', prod: '62%', i1: 'Attendance was solid at 82% — maintained above 75% threshold. Keep it up!', i2: '1 assignment submitted 2 days late. Try to submit earlier to build a good habit.', i3: 'Wednesday and Thursday were your most productive days. Study streak reached 5 days!' },
+  w2: { att: '85%', marks: '70', prod: '68%', i1: 'Excellent attendance at 85% — well above threshold. Your strongest week this semester.', i2: 'All assignments submitted on time. Great discipline!', i3: 'Above average productivity at 68%. Focus sessions averaged 28 minutes each.' },
+  w3: { att: '80%', marks: '68', prod: '60%', i1: 'Attendance at 80% — above threshold but slipping slightly from previous week.', i2: 'No late submissions this week. Momentum is building.', i3: 'Productivity steady at 60%. Consider shorter, more focused study blocks.' }
+};
+
+function selectWeek(el, key) {
+  document.querySelectorAll('.week-btn').forEach(b => b.classList.remove('active'));
+  el.classList.add('active');
+  const d = weekData[key];
+  document.getElementById('r-attendance').textContent = d.att;
+  document.getElementById('r-marks').textContent = d.marks;
+  document.getElementById('r-productivity').textContent = d.prod;
+  document.getElementById('r-insight1').textContent = d.i1;
+  document.getElementById('r-insight2').textContent = d.i2;
+  document.getElementById('r-insight3').textContent = d.i3;
+}
+
+function downloadReport() { showToast('Downloading weekly report PDF...'); closeModal('modal-weekly'); }
+
+function saveSchedule() { updateNextReportTime(); showToast('Schedule saved!'); closeModal('modal-schedule'); }
+
+// ── Customize ──
+function setAccent(el) {
+  document.querySelectorAll('.color-preset').forEach(p => p.classList.remove('selected'));
+  el.classList.add('selected');
+  const c = el.dataset.color;
+  const c2 = el.dataset.color2;
+  const r = parseInt(c.slice(1,3), 16);
+  const g = parseInt(c.slice(3,5), 16);
+  const b = parseInt(c.slice(5,7), 16);
+  document.documentElement.style.setProperty('--accent', c);
+  document.documentElement.style.setProperty('--accent2', c2);
+  document.documentElement.style.setProperty('--accent-bg', 'rgba(' + r + ',' + g + ',' + b + ',0.12)');
+  document.documentElement.style.setProperty('--accent-border', 'rgba(' + r + ',' + g + ',' + b + ',0.3)');
+}
+
+function setFontSize(size, el) {
+  document.querySelectorAll('.fs-opt').forEach(o => o.classList.remove('selected'));
+  el.classList.add('selected');
+  document.body.style.fontSize = size;
+}
+
+function updateName(val) {
+  const initials = val.trim().split(' ').filter(Boolean).map(w => w[0].toUpperCase()).join('').slice(0, 2) || 'AS';
+  document.getElementById('preview-avatar').textContent = initials;
+  document.getElementById('sidebar-avatar').textContent = initials;
+  document.getElementById('sidebar-name').textContent = val || 'Student';
+}
+
+function toggleCompact(el) {
+  el.classList.toggle('on');
+  document.querySelector('.main').style.padding = el.classList.contains('on') ? '16px 16px 28px' : '28px 28px 40px';
+}
+
+function toggleNavBadge(el) {
+  el.classList.toggle('on');
+  document.querySelectorAll('.nav-badge').forEach(b => b.style.display = el.classList.contains('on') ? '' : 'none');
+}
+
+function saveCustomize() { showToast('Customization saved!'); closeModal('modal-customize'); }
+
+// ── Toast ──
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  document.getElementById('toast-msg').textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 3000);
+}
+
+// ── Override alert functions to use toast ──
+function alertTeacher() { showToast('Teacher alert sent — counsellor notified!'); }
+function scheduleIntervention() { showToast('Study session booked for tomorrow at 10:00 AM'); }
+function exportRisk() { showToast('Generating PDF report...'); }
+
+// ── AI Chat ──
+let chatHistory = [];
+let isTyping = false;
+
+const SYSTEM_PROMPT = `You are EduGuard AI Tutor, an intelligent academic assistant for the EduGuard AI student monitoring platform.
+
+Student context — Alex Student (ID: 2024-CS-041), CS student:
+- Attendance: 78% (expected 92%+, risk threshold 75%)
+- Avg marks: 62/100 (target 72+)
+- Risk score: 71/100 (High Risk)
+- Assignment delay: avg 3 days late
+- Daily study: 3h (target 4.5h)
+- Productivity: 55%
+
+Your role:
+1. Help with any academic subject (Math, Science, CS, English, History, etc.)
+2. Explain concepts simply with examples
+3. Provide personalized study strategies
+4. Guide assignment approaches without doing the work
+5. Reference their actual stats when relevant
+6. Be encouraging, patient, and motivating
+
+Keep responses concise and friendly. Use bold for key points. Use bullet points for lists.`;
+
+async function sendChat() {
+  const input = document.getElementById('chat-input');
+  const msg = input.value.trim();
+  if (!msg || isTyping) return;
+  input.value = '';
+  input.style.height = 'auto';
+  addMessage('user', msg);
+  chatHistory.push({ role: 'user', content: msg });
+  showTyping();
+  isTyping = true;
+  document.getElementById('chat-send-btn').disabled = true;
+  try {
+    const resp = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        model: 'claude-sonnet-4-20250514',
+        max_tokens: 1000,
+        system: SYSTEM_PROMPT,
+        messages: chatHistory
+      })
+    });
+    const data = await resp.json();
+    const reply = data.content && data.content[0] ? data.content[0].text : "Sorry, I couldn't process that. Please try again.";
+    removeTyping();
+    addMessage('ai', reply);
+    chatHistory.push({ role: 'assistant', content: reply });
+  } catch (err) {
+    removeTyping();
+    addMessage('ai', "I'm having trouble connecting. Please check your connection and try again.");
+  }
+  isTyping = false;
+  document.getElementById('chat-send-btn').disabled = false;
+}
+
+function sendSuggestion(el) {
+  document.getElementById('chat-input').value = el.textContent;
+  sendChat();
+}
+
+function addMessage(role, text) {
+  const msgs = document.getElementById('chat-messages');
+  const now = new Date().toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
+  const initials = role === 'ai' ? 'AI' : (document.getElementById('sidebar-avatar') ? document.getElementById('sidebar-avatar').textContent : 'AS');
+  const div = document.createElement('div');
+  div.className = 'chat-msg ' + role;
+  let formatted = text;
+  if (role === 'ai') {
+    formatted = text
+      .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+      .replace(/\*(.*?)\*/g, '<em>$1</em>')
+      .replace(/`(.*?)`/g, '<code style="background:var(--bg4);padding:1px 5px;border-radius:4px;font-family:monospace;font-size:12px">$1</code>')
+      .replace(/\n/g, '<br>');
+  }
+  div.innerHTML = '<div class="chat-avatar ' + role + '">' + initials + '</div><div><div class="chat-bubble ' + role + '">' + formatted + '</div><div class="chat-time">' + now + '</div></div>';
+  msgs.appendChild(div);
+  msgs.scrollTop = msgs.scrollHeight;
+}
+
+function showTyping() {
+  const msgs = document.getElementById('chat-messages');
+  const div = document.createElement('div');
+  div.className = 'chat-msg';
+  div.id = 'typing-msg';
+  div.innerHTML = '<div class="chat-avatar ai">AI</div><div class="chat-bubble ai" style="padding:8px 15px"><div class="typing-indicator"><div class="typing-dot"></div><div class="typing-dot"></div><div class="typing-dot"></div></div></div>';
+  msgs.appendChild(div);
+  msgs.scrollTop = msgs.scrollHeight;
+}
+
+function removeTyping() {
+  const el = document.getElementById('typing-msg');
+  if (el) el.remove();
+}
+
+function clearChat() {
+  chatHistory = [];
+  document.getElementById('chat-messages').innerHTML = '';
+  addMessage('ai', "Chat cleared! Ready to help. What would you like to study or ask about?");
+  chatHistory.push({ role: 'assistant', content: "Chat cleared! Ready to help. What would you like to study or ask about?" });
+  showToast('Chat cleared');
+}
+
+
+let camStream = null, focTimer = null, focS = 0, disS = 0, disStreak = 0;
+
+async function startCam() {
+  try {
+    camStream = await navigator.mediaDevices.getUserMedia({ video: true });
+    const vid = document.getElementById('cam-video');
+    vid.srcObject = camStream;
+    vid.style.display = 'block';
+    document.getElementById('cam-placeholder').style.display = 'none';
+    document.getElementById('start-btn').style.display = 'none';
+    document.getElementById('stop-btn').style.display = 'inline-flex';
+    document.getElementById('cam-live').style.display = 'flex';
+    setFocusBox('Camera active — tracking your focus...', 'fs-focused');
+    startFocusSim();
+  } catch (e) {
+    setFocusBox('Camera access denied — please allow permissions in browser settings.', 'fs-high');
+  }
+}
+
+function stopCam() {
+  if (camStream) camStream.getTracks().forEach(t => t.stop());
+  document.getElementById('cam-video').style.display = 'none';
+  document.getElementById('cam-video').srcObject = null;
+  document.getElementById('cam-placeholder').style.display = 'flex';
+  document.getElementById('start-btn').style.display = 'inline-flex';
+  document.getElementById('stop-btn').style.display = 'none';
+  document.getElementById('cam-live').style.display = 'none';
+  clearInterval(focTimer);
+  setFocusBox('Session ended.', 'fs-waiting');
+  document.getElementById('dis-warn').style.display = 'none';
+}
+
+function setFocusBox(msg, cls) {
+  const b = document.getElementById('focus-box');
+  b.textContent = msg;
+  b.className = 'focus-status-box ' + cls;
+}
+
+function fmt(s) { return Math.floor(s / 60) + ':' + (s % 60 < 10 ? '0' : '') + (s % 60); }
+
+function startFocusSim() {
+  focS = 0; disS = 0; disStreak = 0;
+  focTimer = setInterval(() => {
+    const focused = Math.random() > 0.35;
+    if (focused) { focS++; disStreak = 0; } else { disS++; disStreak++; }
+    const total = focS + disS;
+    const pct = total > 0 ? Math.round(focS / total * 100) : 0;
+    document.getElementById('foc-time').textContent = fmt(focS);
+    document.getElementById('dis-time').textContent = fmt(disS);
+    document.getElementById('prod-ring').style.strokeDashoffset = 339 - (339 * pct / 100);
+    document.getElementById('prod-pct').textContent = pct + '%';
+    const warn = document.getElementById('dis-warn');
+    if (disStreak >= 5) {
+      setFocusBox('High distraction detected — please refocus!', 'fs-high');
+      warn.style.display = 'block';
+    } else if (focused) {
+      setFocusBox('Focused — great work, keep going!', 'fs-focused');
+      warn.style.display = 'none';
+    } else {
+      setFocusBox('Distracted — face not detected in frame', 'fs-distracted');
+      warn.style.display = 'none';
+    }
+  }, 1000);
+}
+</script>
+</body>
+</html>
